@@ -6,7 +6,9 @@
 If there are multiple implementations for single interface then we can use `@Qualifier` to choose required implementation at runtime.
 
 Let's understand the `@Qualifier` with detail example.
+
 Let's take an Message Processing Example - message can send in many ways like email, sms, twitter etc.
+
 Create `MessageService` interface for multiple message service implementations - `EmailService`, `SMSService `and `TwitterService` classes.
 ```java
 public interface MessageService {
@@ -41,7 +43,7 @@ public class SMSService implements MessageService{
 
 }
 ```
-It's time to see the usage of @Qualifier annotation
+It's time to see the usage of `@Qualifier` annotation
 ```java
 public interface MessageProcessor {
 	public void processMsg(String message);
@@ -69,7 +71,7 @@ public class MessageProcessorImpl implements MessageProcessor {
 	}
 }
 ```
-In the above example, Dependency injected by both setter and constructor so you can either one of them.
+In the above example, Dependency injected by both setter and constructor so you can use either one of them.
 
 Let's write the java based configuration.
 
