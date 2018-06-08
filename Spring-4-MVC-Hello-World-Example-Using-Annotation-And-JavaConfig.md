@@ -107,7 +107,7 @@ public class ApplicationConfigurerAdapter extends WebMvcConfigurerAdapter {
 
 }
 ```
-DispatcherServlet java based configuration(WebApplicationInitializer Configuration)
+## DispatcherServlet Configuration using java config (WebApplicationInitializer Configuration)
 Earlier we used to define web.xml to declare the dispatcher related configurations. Now we are using 100% code base (annotation and java config ) approach to do the application configuration.
 
 `WebApplicationInitializer` interface is implemented in `Servlet 3.0+`, which is used to configure the ServletContext programmatically rather than traditional web.xml-based approach.
