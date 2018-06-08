@@ -58,11 +58,11 @@ public class TestApplication {
 }
 ```
 Output :
-
+```
 Singleton scope test
 
 Singleton scope test
-
+```
 Since the bean ‘userService’ is in singleton scope, the second retrieval by ‘userService1’ will display the message set by ‘userService’ also, even it’s retrieve by a new getBean() method. In singleton, only a single instance per Spring IoC container, no matter how many time you retrieve it with getBean(), it will always return the same instance.
 
 ## Prototype scope example
@@ -96,7 +96,7 @@ public class TestApplication {
 	public static void main(String[] args) {
 		ApplicationContext applicationContext = new AnnotationConfigApplicationContext(AppConfiguration.class);
 		UserService  userService = applicationContext.getBean(UserService.class);
-		userService.setName("Singleton");
+		userService.setName("Prototype scope test");
 		System.out.println(userService.getName());
 		
 		UserService  userService1 = applicationContext.getBean(UserService.class);
@@ -106,10 +106,11 @@ public class TestApplication {
 ```
 
 Output:
-
-Singleton
+```
+Prototype scope test
 
 null
+```
 In prototype scope, you will have a new instance for each getBean() method called. since the output is null in second retrieval.
 
 ## Bean scopes annotations on spring annotation based configuration
@@ -134,7 +135,8 @@ public class CustomerService
 }
 ```
 Enable auto component scanning
-``java
+
+```java
 @Configuration
 @ComponentScan("com.javadevsguide.springframework.di")
 public class AppConfiguration {
