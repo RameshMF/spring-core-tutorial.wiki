@@ -115,5 +115,9 @@ public class TestApplication {
 	}
 }
 ```
+Output :
+```
+twitter message sending 
+```
 Note that we have used `AppConfiguration` class annotated with `@Configuration` for configurations.
 
