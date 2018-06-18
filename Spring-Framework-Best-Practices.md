@@ -305,3 +305,47 @@ jdbc.driverClassName=com.mysql.jdbc.Driver
 jdbc.username=root
 jdbc.password=password
 ```
+### Split Spring Configuration file into multiple files
+It is best practice to split the Spring Configuration file into multiple files and use <import /> tag to import multiple files into main file.
+Example: XML-based spring configuration
+Let's consider **DispatcherServlet**, look for a file named [servlet-name]-servlet.xml in the WEB-INF directory of your web application is main file.
+You can import other configuration files into **dispatcher-servlet.xml**:
+```xml
+<beans>
+  <bean id="bean1" class="..."/>
+  <bean id="bean2" class="..."/>
+
+  <import resource="foo-services.xml"/>
+  <import resource="foo-persistence.xml"/>
+</beans>
+```
+The @Import annotation provides just this kind of support, and it is the direct equivalent of the <import/> element found in Spring beans XML files.
+```java
+@Configuration
+public class DataSourceConfig {
+    @Bean
+    public DataSource dataSource() {
+        return new DriverManagerDataSource(...);
+    }
+}
+
+@Configuration
+@AnnotationDrivenConfig
+@Import(DataSourceConfig.class) // <-- AppConfig imports DataSourceConfig
+public class AppConfig extends ConfigurationSupport {
+    @Autowired DataSourceConfig dataSourceConfig;
+
+    @Bean
+    public void TransferService transferService() {
+        return new TransferServiceImpl(dataSourceConfig.dataSource());
+    }
+}
+```
+Multiple configurations may be imported by supplying an array of classes to the @Import annotation
+```java
+@Configuration
+@Import({ DataSourceConfig.class, TransactionConfig.class })
+public class AppConfig extends ConfigurationSupport {
+    // @Bean methods here can reference @Bean methods in DataSourceConfig or TransactionConfig
+} 
+```  
