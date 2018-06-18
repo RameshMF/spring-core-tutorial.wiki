@@ -306,7 +306,7 @@ jdbc.username=root
 jdbc.password=password
 ```
 ### Split Spring Configuration file into multiple files
-It is best practice to split the Spring Configuration file into multiple files and use <import /> tag to import multiple files into main file.
+It is best practice to split the Spring Configuration file into multiple files and use `<import />` tag to import multiple files into main file.
 Example: XML-based spring configuration
 Let's consider **DispatcherServlet**, look for a file named [servlet-name]-servlet.xml in the WEB-INF directory of your web application is main file.
 You can import other configuration files into **dispatcher-servlet.xml**:
