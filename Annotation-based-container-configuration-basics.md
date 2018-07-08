@@ -1,15 +1,21 @@
-## 1. Overview of Annotation based container configuration
+## 1. Overview
 Starting from Spring 2.5 it became possible to configure the dependency injection using annotations. So instead of using XML to describe a bean wiring, you can move the bean configuration into the component class itself by using annotations on the relevant class, method, or field declaration.
 
-### 1.1 Are annotations better than XML for configuring Spring?
-The introduction of annotation-based configurations raised the question of whether this approach is 'better' than XML. The short answer is it depends. The long answer is that each approach has its pros and cons, and usually it is up to the developer to decide which strategy suits them better. Due to the way they are defined, annotations provide a lot of context in their declaration, leading to shorter and more concise configuration. However, XML excels at wiring up components without touching their source code or recompiling them. Some developers prefer having the wiring close to the source while others argue that annotated classes are no longer POJOs and, furthermore, that the configuration becomes decentralized and harder to control.
-
-No matter the choice, Spring can accommodate both styles and even mix them together. It’s worth pointing out that through its _JavaConfig_ option, Spring allows annotations to be used in a non-invasive way, without touching the target components source code and that in terms of tooling, all configuration styles are supported by the _Spring Tool Suite_.
-
-```
+**Important:**
 Annotation injection is performed before XML injection, thus the latter configuration will override the former for properties wired through both approaches.
-```
 
+## 2. Annotation based container configuration basics
+
+Table of contents
+```
+1. @Required
+2. @Autowired
+3. Fine-tuning annotation-based autowiring with @Primary
+4. Fine-tuning annotation-based autowiring with qualifiers
+5. @Resource
+6. @PostConstruct and @PreDestroy
+7. Are annotations better than XML for configuring Spring?
+```
 Annotation wiring is not turned on in the Spring container by default. So, before we can use annotation-based wiring, we will need to enable it in our Spring configuration file. So consider the following configuration file in case you want to use any annotation in your Spring application.
 ```xml
 <?xml version = "1.0" encoding = "UTF-8"?>
@@ -29,18 +35,8 @@ Annotation wiring is not turned on in the Spring container by default. So, befor
 ```
 Once _<context:annotation-config/>_ is configured, you can start annotating your code to indicate that Spring should automatically wire values into properties, methods, and constructors.
 
-Table of contents
-```
-1. @Required
-2. @Autowired
-3. Fine-tuning annotation-based autowiring with @Primary
-4. Fine-tuning annotation-based autowiring with qualifiers
-5. Using generics as autowiring qualifiers
-6. CustomAutowireConfigurer
-7. @Resource
-8. @PostConstruct and @PreDestroy
-```
-## @Required
+
+### 2.1 @Required
 The @Required annotation applies to bean property setter methods, as in the following example:
 ```java
 public class SimpleMovieLister {
@@ -57,7 +53,7 @@ public class SimpleMovieLister {
 ```
 This annotation simply indicates that the affected bean property must be populated at configuration time, through an explicit property value in a bean definition or through autowiring.
 
-## @Autowired
+### 2.1 @Autowired
 
 JSR 330’s _@Inject_ annotation can be used in place of Spring’s _@Autowired_ annotation in the examples below
 We can apply @Autowired annotation on constructors, setter methods and fields.
@@ -188,7 +184,7 @@ public class MovieRecommender {
 }
 ```
 
-## Fine-tuning annotation-based autowiring with @Primary
+### 2.3 Fine-tuning annotation-based autowiring with @Primary
 Because autowiring by type may lead to multiple candidates, it is often necessary to have more control over the selection process. One way to accomplish this is with Spring’s @Primary annotation. @Primary indicates that a particular bean should be given preference when multiple beans are candidates to be autowired to a single-valued dependency. If exactly one 'primary' bean exists among the candidates, it will be the autowired value.
 
 Let’s assume we have the following configuration that defines firstMovieCatalog as the primary MovieCatalog.
@@ -241,7 +237,7 @@ The corresponding bean definitions appear as follows.
 
 </beans>
 ```
-## Fine-tuning annotation-based autowiring with qualifiers
+### 2.4 Fine-tuning annotation-based autowiring with qualifiers
 
 1. This annotation helps fine-tune annotation-based autowiring. There may be scenarios when we create more than one bean of the same type and want to wire only one of them with a property. This can be controlled using @Qualifier annotation along with the @`Autowired` annotation.
 
@@ -315,7 +311,7 @@ private DataSource datasource;
 @Qualifier("datasource1") 
 private DataSource datasource;
 ```
-## @Resource
+### 2.5 @Resource
 Spring also supports injection using the JSR-250 @Resource annotation on fields or bean property setter methods
 ```java
 public class SimpleMovieLister {
@@ -330,7 +326,7 @@ public class SimpleMovieLister {
 ```
 If no name is specified explicitly, the default name is derived from the field name or setter method.
 
-## @PostConstruct and @PreDestroy
+### 22.6 @PostConstruct and @PreDestroy
 Spring supports JSR-250 lifecycle annotations.
 ```java
 public class CachingMovieLister {
@@ -346,3 +342,10 @@ public class CachingMovieLister {
     }
 }
 ```
+### 2.7 Are annotations better than XML for configuring Spring?
+The introduction of annotation-based configurations raised the question of whether this approach is 'better' than XML. The short answer is it depends. The long answer is that each approach has its pros and cons, and usually it is up to the developer to decide which strategy suits them better. Due to the way they are defined, annotations provide a lot of context in their declaration, leading to shorter and more concise configuration. However, XML excels at wiring up components without touching their source code or recompiling them. Some developers prefer having the wiring close to the source while others argue that annotated classes are no longer POJOs and, furthermore, that the configuration becomes decentralized and harder to control.
+
+No matter the choice, Spring can accommodate both styles and even mix them together. It’s worth pointing out that through its _JavaConfig_ option, Spring allows annotations to be used in a non-invasive way, without touching the target components source code and that in terms of tooling, all configuration styles are supported by the _Spring Tool Suite_.
+
+## 3. Conclusion
+In this post, we have learned the what is spring annotation based container configuration, how to enable annotation configuration and we also seen few annotations like @Autowired, @Qualifier, @Primary, @Required and Spring supports JSR-250 based annotations which include @Resource, @PostConstruct and @PreDestroy annotations.
