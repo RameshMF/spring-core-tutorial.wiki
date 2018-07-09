@@ -66,3 +66,18 @@ An object created by the AOP framework in order to implement the aspect contract
 ### 2.7 Weaving
 Linking aspects with other application types or objects to create an advised object. This can be done at compile time (using the AspectJ compiler, for example), load time, or at runtime. Spring AOP, like other pure Java AOP frameworks, performs weaving at runtime.
 
+## 3. AOP Implementations
+AOP implementations are provided by:
+
+* AspectJ
+* Spring AOP
+* JBoss AOP
+
+In this blog, we will only focus on Spring’s AOP support.
+## 4. Spring’s AOP support
+Spring’s support for AOP comes in four styles:
+* Classic Spring proxy-based AOP
+* Pure-POJO aspects
+* @AspectJ annotation-driven aspects
+* Injected AspectJ aspects (available in all versions of Spring)
+The first three styles are all variations on Spring’s own AOP implementation. Spring AOP is built around dynamic proxies. Consequently, Spring’s AOP support is limited to method interception.
