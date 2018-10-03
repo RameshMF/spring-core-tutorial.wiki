@@ -107,7 +107,7 @@ public class AppConfig {
     }
 }
 ```
-## Running Spring Application - Application.java
+### Running Spring Application - Application.java
 Let's create main class and run application.
 
 ```java
