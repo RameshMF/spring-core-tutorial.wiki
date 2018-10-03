@@ -7,13 +7,13 @@ The @DependsOn annotation may be used on any class directly or indirectly annota
 The following example shows how to use @DependsOn annotation in a spring application.
 
 ## Spring @DependsOn annotation example
-Let's create an example to demonstrate usage of use @DependsOn annotation in a spring application.
+Let's create an example to demonstrates usage of use @DependsOn annotation in a spring application.
 
 ### Tools and technologies used
-Spring Framework - 5.1.0.RELEASE
-JDK - 8 or later
-Maven - 3.2+
-IDE - Eclipse Mars/STS
+* Spring Framework - 5.1.0.RELEASE
+* JDK - 8 or later
+* Maven - 3.2+
+* IDE - Eclipse Mars/STS
 
 ### Project Structure
 Below diagram shows a project structure for your reference - 
