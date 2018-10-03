@@ -7,19 +7,19 @@ Let’s describe the problem in detail.
 ## Why is @Primary Needed?
 In some cases, we need to register more than one bean of the same type.
 
-In this example we have MySQLConnection() and OracleConnection() beans of the Employee type:
+In this example we have MySQLConnection() and OracleConnection() beans of the Connection type:
 
 ```java
 @Configuration
 public class Config {
  
     @Bean
-    public MySQLConnection mySQLConnection() {
+    public Connection mySQLConnection() {
         return new MySQLConnection();
     }
  
     @Bean
-    public OracleConnection oracleConnection() {
+    public Connection oracleConnection() {
         return new OracleConnection();
     }
 }
