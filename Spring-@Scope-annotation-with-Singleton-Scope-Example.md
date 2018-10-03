@@ -6,6 +6,7 @@ When a Spring bean is scoped as a singleton, the Spring IoC container creates ex
 
 By default, the Spring IoC container creates and initializes all beans as a singleton. But we can define the scope of a bean as singleton using the scope="singleton" attribute of the <bean/> element or using the @Scope(value = ConfigurableBeanFactory.SCOPE_SINGLETON) annotation.
 
+we will demonstrate this example using Annotation(@Component) as well as Java-based configuration(@Bean).
 ## Spring @Scope Annotation + Singleton Scope + @Component Example
 Let's create an example to demonstrates usage of use @Scope annotation with a singleton scope in a spring application.
 
@@ -100,7 +101,7 @@ TwitterMessageService Implementation
 TwitterMessageService Implementation
 ```
 Let's develop same example using Java based configuration with @Bean annotation.
-## Spring @Scope Annotation + Singleton Scope + @BeanExample
+## Spring @Scope Annotation + Singleton Scope + @Bean Example
 Create MessageService interface as follows.
 ### MessageService.java
 ```java
