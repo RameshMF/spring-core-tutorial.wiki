@@ -116,7 +116,7 @@ public class AppConfig {
 	
 }
 ```
-## Running Spring Application - Application.java
+### Running Spring Application - Application.java
 Let's create a main class and run an application.
 ```java
 package net.javaguides.spring.primary;
