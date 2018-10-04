@@ -1,11 +1,10 @@
+The source code examples of each article are developed using latest Spring 5.1.0 RELEASE, JDK 8 and Maven 3.2+.
 In this article, we will discuss how to use initMethod and destroyMethod attributes of the @Bean annotation to perform certain actions after bean initialization or before bean destruction by a container.
 
 As we use init and destroy methods in an XML bean configuration same way we can use initMethod and destroyMethod in @Bean Java-based configuration.
 
-```xml
-<bean id="customerService" class="net.javaguides.spring.DatabaseInitiaizer" 
-	init-method="init" destroy-method="destroy">
-</bean>
+```
+The source code examples of each article are developed using latest Spring 5.1.0 RELEASE, JDK 8 and Maven 3.2+.
 ```
 In this article, we use the latest release of Spring 5.1.0.RELEASE version to demonstrate this example.
 
