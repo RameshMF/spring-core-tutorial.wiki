@@ -179,6 +179,7 @@ public class Application {
 }
 ```
 ### Output
+```
 -----------List of users added in init() method ------------
 User [id=1, name=User]
 User [id=2, name=Admin]
