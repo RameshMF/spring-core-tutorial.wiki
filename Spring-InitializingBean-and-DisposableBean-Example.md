@@ -5,7 +5,7 @@ The JSR-250 @PostConstruct and @PreDestroy annotations are generally considered 
 1. For bean implemented InitializingBean, it will run afterPropertiesSet() after all bean properties have been set.
 2. For bean implemented DisposableBean, it will run destroy() after Spring container is released the bean.
 
-In this article, we use the latest release of Spring 5.1.0.RELEASE version.
+In this article, we use the latest release of Spring 5.1.0.RELEASE version to demonstrate this example.
 
 ## Spring InitializingBean and DisposableBean Example
 In real time projects, we populate a database table with some records during application startup and will delete records from same database table during application shutdown.
