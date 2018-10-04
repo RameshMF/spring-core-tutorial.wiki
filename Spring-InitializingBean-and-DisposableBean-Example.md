@@ -151,7 +151,7 @@ public class User {
 ```
 ### Annotation Based Configuration - AppConfig.java
 Create AppConfig class and write the following code in it.
-```
+```java
 package net.javaguides.spring;
 
 import org.springframework.context.annotation.ComponentScan;
