@@ -2,6 +2,11 @@ In this article, we will discuss how to use initMethod and destroyMethod attribu
 
 As we use init and destroy methods in an XML bean configuration same way we can use initMethod and destroyMethod in @Bean Java-based configuration.
 
+```xml
+<bean id="customerService" class="net.javaguides.spring.DatabaseInitiaizer" 
+	init-method="init" destroy-method="destroy">
+</bean>
+```
 In this article, we use the latest release of Spring 5.1.0.RELEASE version to demonstrate this example.
 
 ## Spring @Bean’s initMethod and destroyMethod Attributes Example
