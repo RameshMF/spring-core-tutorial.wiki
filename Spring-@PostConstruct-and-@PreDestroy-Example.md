@@ -15,7 +15,7 @@ In this article, for quickly demonstrating we use Spring 5.1.0.RELEASE latest re
 ## Spring @PostConstruct and @PreDestroy Example
 In real time projects, we populate a database table with some records during application startup and will be delete records from same database table during application shutdown.
 
-In this example, we will populate List data structure with few user objects during application startup using init() method annotated with @PostConstruct annotation. We will also delete user objects from List during application shutdown using destroy() method annotated with @PreDestroy annotation.
+In this example, we will populate in-memory List data structure with few user objects during application startup using init() method annotated with @PostConstruct annotation. We will also delete user objects from List during application shutdown using destroy() method annotated with @PreDestroy annotation.
 
 ### Tools and technologies used
 * Spring Framework - 5.1.0.RELEASE
