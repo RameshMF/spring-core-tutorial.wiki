@@ -5,8 +5,8 @@ What we'll learn?
 * What is Configuration Metadata?
 * How to Create a Spring Container?
 * How to Retrieve Bean from Spring Container?
-* Spring Container XML Config Example
-* Spring Container Java Config Example
+* Spring IOC Container XML Config Example
+* Spring IOC Container Java Config Example
 ## What Is the Spring Container?
 The Spring container is responsible for instantiating, configuring, and assembling the Spring beans. The container gets its instructions on what objects to instantiate, configure, and assemble by reading configuration metadata.The configuration metadata is represented in XML, Java annotations, or Java code. It lets you express the objects that compose your application and the rich interdependencies between those objects.
 
@@ -80,5 +80,7 @@ XmlBeanFactory factory = new XmlBeanFactory (new ClassPathResource("beans.xml"))
 HelloWorld obj = (HelloWorld) factory.getBean("helloWorld"); 
 ```
 
+## Spring IOC Container XML Config Example
 
+## Spring IOC Container Java Config Example
 
