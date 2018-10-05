@@ -1,7 +1,13 @@
 In this article, we will discuss important concept of Spring Framework that is Spring IOC container.
 
-## Spring IOC Container Overview
-### What Is the Spring Container?
+What we'll learn?
+* What Is the Spring Container?
+* What is Configuration Metadata?
+* How to Create a Spring Container?
+* How to Retrieve Bean from Spring Container?
+* Spring Container XML Config Example
+* Spring Container Java Config Example
+## What Is the Spring Container?
 The Spring container is responsible for instantiating, configuring, and assembling the Spring beans. The container gets its instructions on what objects to instantiate, configure, and assemble by reading configuration metadata.The configuration metadata is represented in XML, Java annotations, or Java code. It lets you express the objects that compose your application and the rich interdependencies between those objects.
 
 The responsibilities of IoC container are:
@@ -23,7 +29,7 @@ One main between bean factory and application context is that BeanFactory only i
 
 The following diagram shows a high-level view of how Spring works. Your application classes are combined with configuration metadata so that, after the ApplicationContext is created and initialized, you have a fully configured and executable system or application.
 
-### What is Configuration Metadata?
+## What is Configuration Metadata?
 From the above diagram, the Spring IoC container consumes a form of configuration metadata. This configuration metadata represents how you, as an application developer, tell the Spring container to instantiate, configure, and assemble the objects in your application.
 
 Three ways we can supply Configuration Metadata to Spring IoC container
@@ -32,7 +38,7 @@ Three ways we can supply Configuration Metadata to Spring IoC container
 2. Annotation-based configuration
 3. Java-based configuration
 
-## How to create a Spring Container?
+## How to Create a Spring Container?
 
 Spring provides many ApplicationContext interface implementations that we use are;
 
@@ -60,7 +66,7 @@ The most used API that implements the BeanFactory is the XmlBeanFactory.
 
 Next, how to Retrieve bean from spring container?
 
-### How to retrieve bean from spring container?
+## How to Retrieve Bean from Spring Container?
 Both BeanFactory and ApplicationContext interface provides getBean() method to retrieve bean from spring container.
 
 ApplicationContext getBean() Example:
