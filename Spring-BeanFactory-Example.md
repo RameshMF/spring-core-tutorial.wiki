@@ -13,11 +13,54 @@ In this example, we will supply XML-based configuration metadata to Spring IoC c
 
 ### Spring Development Process
 Follow these three steps to develop a spring application:
-
-1. Configure your Spring Beans
+1. Create a simple Maven Project
+1. Add Maven Dependencies
+1. Configure HellowWorld Spring Beans
 1. Create a Spring Container
 1. Retrieve Beans from Spring Container
-### 1. Configure your Spring Beans
+
+### 1. Create a simple Maven Project
+
+### 2. Add Maven Dependencies
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>net.javaguides.spring</groupId>
+	<artifactId>spring-bean-factory-example</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<url>http://maven.apache.org</url>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
+
+	<dependencies>
+		<!-- https://mvnrepository.com/artifact/org.springframework/spring-context -->
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context</artifactId>
+			<version>5.1.0.RELEASE</version>
+		</dependency>
+
+	</dependencies>
+	<build>
+		<sourceDirectory>src/main/java</sourceDirectory>
+		<plugins>
+			<plugin>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.5.1</version>
+				<configuration>
+					<source>1.8</source>
+					<target>1.8</target>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>
+```
+### 3. Configure HelloWorld Spring Beans
 
 Define Spring Bean - HelloWorld.java
 
@@ -38,7 +81,7 @@ public class HelloWorld {
     }
 }
 ```
-### Configuration Metadata - Configure HelloWorld Spring Beans 
+Configuration Metadata - Configure HelloWorld Spring Beans 
 ```xml
 <?xml version = "1.0" encoding = "UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -51,7 +94,7 @@ public class HelloWorld {
 	</bean>
 </beans>
 ```
-## 2. Create a Spring Container
+## 4. Create a Spring Container
 If we have spring bean configuration XML file in a standalone application, then we can use ClassPathXmlApplicationContext class to load the file and get the container object.
 ```java
 package net.javaguides.spring.ioc;
@@ -65,7 +108,7 @@ public class Application {
     }
 }
 ```
-## 3. Retrieve Beans from Spring Container
+## 5. Retrieve Beans from Spring Container
 ApplicationContext interface provides getBean() method to retrieve bean from spring container.
 ```java
 package net.javaguides.spring.ioc;
